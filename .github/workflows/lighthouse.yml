@@ -1,0 +1,194 @@
+name: Lighthouse and site quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sitemap-integrity:
+    name: Canonical sitemap integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run sitemap unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check committed sitemap
+        run: python3 scripts/build_sitemap.py --check
+
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse CI
+        run: npm install --no-save --no-audit --no-fund @lhci/cli@0.14.0
+      - name: Start local static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/kastine-site.log 2>&1 &
+          echo $! > /tmp/kastine-site.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/kastine-site.log
+          exit 1
+      - name: Run Lighthouse audits
+        run: npx lhci autorun --config=./lighthouserc.json
+      - name: Stop local static site
+        if: always()
+        run: |
+          if [ -f /tmp/kastine-site.pid ]; then
+            kill "$(cat /tmp/kastine-site.pid)" || true
+          fi
+
+  axe-accessibility:
+    name: axe-core accessibility scan (baseline report)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated browser test tools
+        run: npm install --no-save --no-audit --no-fund playwright@1.56.1 @axe-core/playwright@4.10.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/kastine-site.log 2>&1 &
+          echo $! > /tmp/kastine-site.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/kastine-site.log
+          exit 1
+      - name: Scan key pages with axe-core
+        run: |
+          mkdir -p quality-reports
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import { writeFile } from 'node:fs/promises';
+          const paths = ['/', '/about.html', '/ventures.html', '/contact.html', '/work.html'];
+          const browser = await chromium.launch({ headless: true });
+          const results = [];
+          try {
+            for (const path of paths) {
+              const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+              const page = await context.newPage();
+              await page.goto(`http://127.0.0.1:4173${path}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+              // Reveal on-scroll content before auditing its final, visible contrast.
+              await page.evaluate(() => document.querySelectorAll('.ka-reveal').forEach((el) => el.classList.add('ka-visible')));
+              await page.waitForTimeout(800);
+              const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+              const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+              results.push({ path, viewport: '390x844 mobile', horizontalOverflow, violations: result.violations.map(({ id, impact, description, help, nodes }) => ({ id, impact, description, help, nodes: nodes.map(({ target, html, failureSummary }) => ({ target, html: html.slice(0, 500), failureSummary })) })) });
+              console.log(`${path} (390x844): ${result.violations.length} axe-core violation types; horizontal overflow: ${horizontalOverflow}`);
+              await context.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          await writeFile('quality-reports/axe-results.json', JSON.stringify(results, null, 2));
+          NODE
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-accessibility-report
+          path: quality-reports/axe-results.json
+          if-no-files-found: ignore
+      - name: Stop local static site
+        if: always()
+        run: |
+          if [ -f /tmp/kastine-site.pid ]; then kill "$(cat /tmp/kastine-site.pid)" || true; fi
+
+  html-validation:
+    name: HTML validation (baseline report)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install HTML validator
+        run: npm install --no-save --no-audit --no-fund html-validate@10
+      - name: Validate HTML files
+        continue-on-error: true
+        run: npx html-validate "**/*.html"
+
+  link-check:
+    name: Lychee link scan (baseline report)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local and external links
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --exclude-mail --max-retries 2 --timeout 20 --accept 200,206,429 './**/*.html' './**/*.md' './*.xml' './*.txt'
+          output: ./lychee-report.md
+          format: markdown
+      - name: Upload link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-link-report
+          path: lychee-report.md
+          if-no-files-found: ignore
+
+  formatting:
+    name: Prettier formatting (baseline report)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check formatting without rewriting files
+        continue-on-error: true
+        run: npx --yes prettier@3.6.2 --check "**/*.{html,css,js,json,md,yml,yaml}"
+
+  secret-scan:
+    name: Secret scanning
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan repository for accidentally committed secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
