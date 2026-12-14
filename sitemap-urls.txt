@@ -28,3 +28,4 @@ https://augak.github.io/posts/slivia-hellens-from-ai-prototype-to-paying-custome
 https://augak.github.io/posts/johnson-martinez-uganda-data-protection-reporting-deadline-what-to-check.html
 https://augak.github.io/posts/johnson-martinez-api-security-begins-with-authorization.html
 https://augak.github.io/editorial-policy.html
+https://augak.github.io/posts/varlock-is-joining-cloudflare-what-changes-and-what-stays-open-f87acec9.html
