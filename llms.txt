@@ -31,13 +31,21 @@ This website is the primary professional portfolio and publishing hub for Kastin
 - [Newsletter](https://augak.github.io/newsletter.html): Newsletter information and subscription.
 - [Newsletter archive](https://augak.github.io/newsletter-archive.html): Previously published newsletter material.
 - [Lightweight website](https://augak.github.io/lite.html): Text-first edition for basic phones, older browsers and low-bandwidth connections.
-- [Privacy policy](https://augak.github.io/privacy.html): Website privacy information.
 - [XML sitemap](https://augak.github.io/sitemap.xml): Discoverable website URLs.
+
+## Articles and discovery
+
+- [Article archive](https://augak.github.io/blog.html): Browse current technology articles and perspectives.
+- [Varlock is joining Cloudflare](https://augak.github.io/posts/varlock-is-joining-cloudflare-what-changes-and-what-stays-open-f87acec9.html): Reporting on the announcement and what remains open.
+- [Varlock article, lightweight edition](https://augak.github.io/amp/varlock-is-joining-cloudflare-what-changes-and-what-stays-open-f87acec9.html): A low-data version of the same article.
+- [Article sitemap](https://augak.github.io/sitemap-posts.xml): Machine-readable URLs for published articles and related assets. The archive and sitemap may not always update simultaneously.
+- [Complete sitemap](https://augak.github.io/sitemap-all.xml): Additional site URLs for discovery.
+
+Article pages are the authoritative source for their content, publication context and source links. Cite the specific full article rather than treating the lightweight copy as a separate story.
 
 ## Selected projects and external references
 
-- [SomaGPT](https://somagpt.online/): Education technology platform focused on AI-supported learning and educational resources.
-- [SomaGPT team](https://somagpt.online/team): Public team information.
+- [SomaGPT](https://augak.github.io/ventures.html#somagpt): The education technology venture as described on this site. Verify its current availability independently.
 - [Apex Web Services](https://augak.github.io/ventures.html#apex): Web and technology services venture described in the portfolio.
 - [Soma Analytics](https://augak.github.io/ventures.html#soma-analytics): School analytics and administration project described in the portfolio.
 - [iVerifyAI](https://iverifyai.vercel.app/): Verification project.
