@@ -1,5 +1,16 @@
 /* Article engagement for crawlable static article pages.
    Uses the same public Supabase tables and RPCs as blog-feed.js. */
+(function(){
+  "use strict";
+  if(document.querySelector("script[data-jobora-ad-loader]")) return;
+  var current=document.currentScript;
+  if(!current || !current.src) return;
+  var script=document.createElement("script");
+  script.src=new URL("../jobora-ad.js?v=20261218a",current.src).href;
+  script.setAttribute("data-jobora-ad-loader","");
+  document.head.appendChild(script);
+})();
+
 const startEngagement = async () => {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm");
   (() => {
