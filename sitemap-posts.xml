@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://augak.github.io/posts/cloudflare-workers-oidc-bindings-beta-2026-12-17.html</loc><lastmod>2026-12-17</lastmod></url>
   <url>
     <loc>https://augak.github.io/posts/bob-kamel-ai-agents-need-a-harness-not-just-a-better-model.html</loc>
     <image:image><image:loc>https://augak.github.io/assets/article-ai-agent-harness.svg</image:loc><image:title>AI Agents Need a Harness, Not Just a Better Model</image:title></image:image>

@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "cloudflare-workers-oidc-bindings-beta-2026-12-17",
+      "title": "Cloudflare’s Workers OIDC Beta: Fewer Secrets in Code, Tighter Trust Still Required",
+      "date": "2026-12-17",
+      "author": "Kastine Augak",
+      "excerpt": "Cloudflare’s new Workers bindings broker short-lived OIDC credentials outside application code for four providers. Here’s what they reduce, what remains exposed, and how developers should scope trust.",
+      "tags": [
+        "Cloudflare",
+        "Workers",
+        "OIDC",
+        "Workload Identity",
+        "Security"
+      ],
+      "status": "published",
+      "ampUrl": "amp/cloudflare-workers-oidc-bindings-beta-2026-12-17.html",
+      "liteUrl": "https://augak.github.io/amp/cloudflare-workers-oidc-bindings-beta-2026-12-17.html"
+    },
+    {
       "slug": "sakana-code-open-harness-hosted-model-privacy-2026-12-15",
       "title": "Open Harness, Hosted Model: What Developers Should Know About Sakana Code",
       "date": "2026-12-15",
