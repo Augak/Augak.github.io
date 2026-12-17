@@ -189,3 +189,15 @@
   else if(main) main.appendChild(section);
   else document.body.appendChild(section);
 })();
+
+/* Load the first-party Jobora ad on portfolio and blog landing pages. */
+(function(){
+  "use strict";
+  if(document.querySelector("script[data-jobora-ad-loader]")) return;
+  var current=document.currentScript;
+  if(!current || !current.src) return;
+  var script=document.createElement("script");
+  script.src=new URL("jobora-ad.js?v=20261218a",current.src).href;
+  script.setAttribute("data-jobora-ad-loader","");
+  document.head.appendChild(script);
+})();
