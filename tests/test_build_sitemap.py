@@ -38,7 +38,7 @@ class SitemapBuilderTests(unittest.TestCase):
         )
         self.write_page(
             "other-project.html",
-            '<link rel="canonical" href="https://augak.github.io/another-project/">',
+            '<link rel="canonical" href="https://another-project.github.io/">',
         )
         self.write_page("uncanonical.html", '<title>No canonical</title>')
 
