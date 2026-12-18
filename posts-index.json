@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "slug": "meta-muse-realtime-voice-api-developer-tradeoffs-2026-12-18",
+      "title": "Meta Opens Muse Realtime Voice: The Real Developer Trade-offs",
+      "date": "2026-12-18",
+      "author": "Kastine Augak",
+      "excerpt": "Meta opens Muse Realtime Voice to developers at $0.02 per connected minute, plus delegation costs. A practical look at streaming, security, privacy and language limits.",
+      "tags": [
+        "Meta AI",
+        "Realtime Voice",
+        "Speech-to-Speech",
+        "Developer APIs",
+        "AI Agents",
+        "API Security"
+      ],
+      "status": "published",
+      "ampUrl": "amp/meta-muse-realtime-voice-api-developer-tradeoffs-2026-12-18.html",
+      "liteUrl": "https://augak.github.io/amp/meta-muse-realtime-voice-api-developer-tradeoffs-2026-12-18.html"
+    },
+    {
       "slug": "cloudflare-workers-oidc-bindings-beta-2026-12-17",
       "title": "Cloudflare’s Workers OIDC Beta: Fewer Secrets in Code, Tighter Trust Still Required",
       "date": "2026-12-17",
