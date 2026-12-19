@@ -109,8 +109,8 @@
       "slug": "bob-kamel-ai-agents-need-a-harness-not-just-a-better-model",
       "title": "AI Agents Need a Harness, Not Just a Better Model",
       "date": "2026-11-25",
-      "dateModified": "2026-12-09",
-      "author": "Kastine Augak",
+      "dateModified": "2026-12-19",
+      "author": "AI-assisted editorial content",
       "excerpt": "As coding and workplace agents gain more autonomy, the advantage is shifting from model choice alone to the context, permissions, tests and boundaries around the agent.",
       "tags": [
         "AI",
@@ -120,14 +120,15 @@
         "Innovation"
       ],
       "status": "published",
-      "aiAssisted": true
+      "aiAssisted": true,
+      "editorialCredit": "Reviewed or edited by Kastine Augak"
     },
     {
       "slug": "bob-kamel-africas-ai-language-gap-is-a-product-opportunity",
       "title": "Africa’s AI Language Gap Is a Product Opportunity",
       "date": "2026-11-25",
-      "dateModified": "2026-12-09",
-      "author": "Kastine Augak",
+      "dateModified": "2026-12-19",
+      "author": "AI-assisted editorial content",
       "excerpt": "African-language AI will not advance through translation demos alone. It needs representative data, local evaluation, sustainable products and community trust.",
       "tags": [
         "AI",
@@ -137,7 +138,8 @@
         "Research"
       ],
       "status": "published",
-      "aiAssisted": true
+      "aiAssisted": true,
+      "editorialCredit": "Reviewed or edited by Kastine Augak"
     },
     {
       "slug": "josh-diklan-ai-coding-agents-still-need-software-engineers",
