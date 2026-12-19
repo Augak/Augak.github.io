@@ -17,7 +17,7 @@ const socials=[
  ["TikTok","tiktok","https://www.tiktok.com/@kastineaugak0"],
  ["YouTube","youtube","https://www.youtube.com/channel/UCSJTAk9vd76A7uau9PTBniQ"],
  ["Bluesky","bluesky","https://bsky.app/profile/kastineaugak.bsky.social"],
- ["X","x","https://x.com/kastineaugak"],
+ ["X","x","https://x.com/kastine_augak"],
  ["GitHub","github","https://github.com/kastineaugak"],
  ["Linktree","link","https://linktr.ee/kastineaugak"],
  ["Google Business","google","https://www.google.com/maps/search/?api=1&query=Kastine+Augak"]
