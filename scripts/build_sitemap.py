@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build and validate the canonical XML sitemap for the GitHub Pages site.
 
-Only HTML pages with one canonical URL on this site are eligible. Pages marked
-noindex are excluded, and canonical duplicates (including AMP aliases) collapse
-into one URL. No network access or third-party packages are required.
+Only HTML pages with one canonical URL backed by a route in this site tree are
+eligible. Pages marked noindex are excluded, and canonical duplicates
+(including AMP aliases) collapse into one URL. No network access or third-party
+packages are required.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 SITE_BASE_URL = "https://augak.github.io/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -79,15 +80,35 @@ def canonical_for_file(path: Path, base_url: str) -> str | None:
 
 
 def discover_urls(root: Path, base_url: str = SITE_BASE_URL) -> list[str]:
-    """Find unique canonical URLs from all eligible HTML files below root."""
+    """Find unique canonical URLs backed by eligible HTML routes below root."""
     base_url = base_url.rstrip("/") + "/"
-    found: set[str] = set()
+    html_paths: list[Path] = []
     for path in sorted(root.rglob("*.html")):
         relative_parts = path.relative_to(root).parts
         if any(part in SKIP_DIRS for part in relative_parts):
             continue
+        html_paths.append(path)
+
+    # A matching origin is not enough: GitHub Pages can host other projects
+    # under paths on this same host. Keep canonicals backed by this site tree.
+    local_page_urls: set[str] = set()
+    for path in html_paths:
+        relative_path = path.relative_to(root)
+        file_url = quote(relative_path.as_posix(), safe="/-._~")
+        local_page_urls.add(urljoin(base_url, file_url))
+        if path.name == "index.html":
+            parent = relative_path.parent
+            directory_url = (
+                ""
+                if parent == Path(".")
+                else quote(parent.as_posix(), safe="/-._~") + "/"
+            )
+            local_page_urls.add(urljoin(base_url, directory_url))
+
+    found: set[str] = set()
+    for path in html_paths:
         canonical = canonical_for_file(path, base_url)
-        if canonical:
+        if canonical and canonical in local_page_urls:
             found.add(canonical)
 
     base_home = base_url.rstrip("/") + "/"
