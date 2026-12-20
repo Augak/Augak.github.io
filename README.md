@@ -1,4 +1,11 @@
-# kastineaugak.github.io
+<p align='center'><img src='docs/brand/banner.svg' alt='Publishing & portfolio banner' width='100%'></p>
+<p align='center'><img src='docs/brand/mark.svg' alt='Publishing & portfolio mark' width='52'></p>
+
+## Live-site screenshot
+
+![Homepage captured from https://augak.github.io/ on 2026-12-16](docs/screenshots/screenshot_d955e51f.png)
+
+<sub>Genuine browser capture of the public page at https://augak.github.io/, captured 2026-12-16. It documents appearance only, not a build or deployment artifact.</sub>
 
 Personal portfolio and technical publishing site for Kastine Augak (Kamulindwa Augustine), focused on technology, innovation, software, AI, and digital media from Uganda.
 
