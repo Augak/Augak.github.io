@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "cloudflare-autonomous-waf-alert-only-beta-2026-12-23",
+      "title": "Cloudflare Autonomous WAF: What the Alert-Only Beta Actually Does",
+      "date": "2026-12-23",
+      "author": "Kastine Augak",
+      "excerpt": "Cloudflare’s closed Enterprise beta looks for multi-request attack patterns and recommends rules, but it does not block traffic. What developers can measure, and where the early evidence stops.",
+      "tags": [
+        "Cloudflare",
+        "WAF",
+        "Application Security",
+        "Security",
+        "Developer Tools"
+      ],
+      "status": "published",
+      "ampUrl": "amp/cloudflare-autonomous-waf-alert-only-beta-2026-12-23.html",
+      "liteUrl": "https://augak.github.io/amp/cloudflare-autonomous-waf-alert-only-beta-2026-12-23.html"
+    },
+    {
       "slug": "cloudflare-workers-oidc-bindings-beta-2026-12-17",
       "title": "Cloudflare’s Workers OIDC Beta: Fewer Secrets in Code, Tighter Trust Still Required",
       "date": "2026-12-17",

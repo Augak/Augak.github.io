@@ -1,3 +1,4 @@
+https://augak.github.io/posts/cloudflare-autonomous-waf-alert-only-beta-2026-12-23.html
 https://augak.github.io/posts/cloudflare-workers-oidc-bindings-beta-2026-12-17.html
 https://augak.github.io/
 https://augak.github.io/who-i-am.html
