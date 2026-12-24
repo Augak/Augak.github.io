@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24",
+      "title": "Cloudflare’s TEPD Tests: Faster Multimodal Serving, with a Real Trade-off",
+      "date": "2026-12-24",
+      "author": "Kastine Augak",
+      "excerpt": "Cloudflare’s TEPD separates tokenization and vision encoding from prefill and decode. Its tests show where that can help, and where the gains still need careful accounting.",
+      "tags": [
+        "Cloudflare",
+        "AI Inference",
+        "LLM Serving",
+        "Multimodal AI",
+        "vLLM"
+      ],
+      "status": "published",
+      "ampUrl": "amp/cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24.html",
+      "liteUrl": "https://augak.github.io/amp/cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24.html"
+    },
+    {
       "slug": "cloudflare-workers-oidc-bindings-beta-2026-12-17",
       "title": "Cloudflare’s Workers OIDC Beta: Fewer Secrets in Code, Tighter Trust Still Required",
       "date": "2026-12-17",
