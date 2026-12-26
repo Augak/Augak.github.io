@@ -1,4 +1,5 @@
 https://augak.github.io/posts/cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24.html
+https://augak.github.io/posts/ruby-rdbg-batch-mode-debugging-2026-12-26.html
 https://augak.github.io/posts/cloudflare-workers-oidc-bindings-beta-2026-12-17.html
 https://augak.github.io/
 https://augak.github.io/who-i-am.html
