@@ -1,5 +1,22 @@
 {
   "posts": [
+  {
+    "slug": "ruby-rdbg-batch-mode-debugging-2026-12-26",
+    "title": "Ruby’s rdbg Batch Mode: Scriptable Debugging, Not a Green Test",
+    "date": "2026-12-26",
+    "author": "Kastine Augak",
+    "excerpt": "Ruby’s rdbg debugger can run breakpoints and inspection commands without a person at the console. Here is how batch mode helps, and how to avoid false test success.",
+    "tags": [
+      "Ruby",
+      "rdbg",
+      "Debugging",
+      "Automation",
+      "Testing"
+    ],
+    "status": "published",
+    "ampUrl": "amp/ruby-rdbg-batch-mode-debugging-2026-12-26.html",
+    "liteUrl": "https://augak.github.io/amp/ruby-rdbg-batch-mode-debugging-2026-12-26.html"
+  },
     {
       "slug": "cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24",
       "title": "Cloudflare’s TEPD Tests: Faster Multimodal Serving, with a Real Trade-off",
