@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://augak.github.io/posts/cloudflare-tepd-multimodal-inference-disaggregation-2026-12-24.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://augak.github.io/posts/cloudflare-workers-oidc-bindings-beta-2026-12-17.html</loc><lastmod>2026-12-17</lastmod></url>
   <url>
     <loc>https://augak.github.io/posts/bob-kamel-ai-agents-need-a-harness-not-just-a-better-model.html</loc>
@@ -44,4 +45,5 @@
   </url>
   <url><loc>https://augak.github.io/posts/varlock-is-joining-cloudflare-what-changes-and-what-stays-open-f87acec9.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://augak.github.io/posts/sakana-code-open-harness-hosted-model-privacy-2026-12-15.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://augak.github.io/posts/ruby-rdbg-batch-mode-debugging-2026-12-26.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
