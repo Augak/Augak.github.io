@@ -5,3 +5,4 @@ https://augak.github.io/blog/
 https://augak.github.io/contact.html
 https://augak.github.io/privacy.html
 https://augak.github.io/search/
+https://augak.github.io/posts/android-cli-coding-agents-tooling-permissions-2026-12-28.html
