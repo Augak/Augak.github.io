@@ -1,6 +1,23 @@
 {
   "posts": [
   {
+    "slug": "android-cli-coding-agents-tooling-permissions-2026-12-28",
+    "title": "Android CLI Gives Agents Real Tools. Permissions Come Next.",
+    "date": "2026-12-28",
+    "author": "Kastine Augak",
+    "excerpt": "Android CLI gives agents access to previews, production crash signals and device workflows. That shortens the feedback loop, and makes access control more important.",
+    "tags": [
+      "Android",
+      "Android CLI",
+      "AI Coding Agents",
+      "Developer Tools",
+      "Firebase Crashlytics"
+    ],
+    "status": "published",
+    "ampUrl": "amp/android-cli-coding-agents-tooling-permissions-2026-12-28.html",
+    "liteUrl": "https://augak.github.io/amp/android-cli-coding-agents-tooling-permissions-2026-12-28.html"
+  },
+  {
     "slug": "ruby-rdbg-batch-mode-debugging-2026-12-26",
     "title": "Ruby’s rdbg Batch Mode: Scriptable Debugging, Not a Green Test",
     "date": "2026-12-26",
