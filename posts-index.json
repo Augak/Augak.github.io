@@ -1,5 +1,22 @@
 {
   "posts": [
+  {
+    "slug": "opencode-27-code-mode-api-permission-shell-rules-2026-12-30",
+    "title": "OpenCode 2.7 Adds a Separate API Permission for Code Mode",
+    "date": "2026-12-30",
+    "author": "Kastine Augak",
+    "excerpt": "OpenCode 2.7 adds a separate permission for Code Mode calls to its own API. A shell denial does not cover that path, so developers should review the route allowlist and effective agent rules.",
+    "tags": [
+      "OpenCode",
+      "AI Coding Agents",
+      "Developer Tools",
+      "Authorization",
+      "Security"
+    ],
+    "status": "published",
+    "ampUrl": "amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html",
+    "liteUrl": "https://augak.github.io/amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html"
+  },
     {
       "slug": "ai-written-ci-guardrails-120-bugs-2026-12-29",
       "title": "AI-Written CI Guardrails: What 120 Bugs Actually Show",
