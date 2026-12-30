@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build and validate the canonical XML sitemap for the GitHub Pages site.
 
-Only HTML pages with one canonical URL on this site are eligible. Pages marked
-noindex are excluded, and canonical duplicates (including AMP aliases) collapse
-into one URL. No network access or third-party packages are required.
+Only HTML pages with one canonical URL on this site are eligible. Canonical paths
+must resolve to an HTML file in this repository. Pages marked noindex are excluded,
+and canonical duplicates (including AMP aliases) collapse into one URL. No network
+access or third-party packages are required.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 SITE_BASE_URL = "https://augak.github.io/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -78,6 +79,38 @@ def canonical_for_file(path: Path, base_url: str) -> str | None:
     return candidate
 
 
+def canonical_path_exists(root: Path, candidate: str, base_url: str) -> bool:
+    """Return true only when a canonical path resolves to a local HTML page."""
+    base_path = urlsplit(base_url).path
+    base_path = base_path if base_path.endswith("/") else base_path + "/"
+    candidate_path = urlsplit(candidate).path
+    if not candidate_path.startswith(base_path):
+        return False
+
+    relative = unquote(candidate_path[len(base_path) :])
+    if "\\" in relative or "\x00" in relative:
+        return False
+    relative_path = Path(relative)
+    if ".." in relative_path.parts:
+        return False
+
+    resolved_root = root.resolve()
+    target = (resolved_root / relative_path).resolve()
+    if not target.is_relative_to(resolved_root):
+        return False
+
+    if not relative:
+        candidates = [resolved_root / "index.html"]
+    elif relative.endswith("/"):
+        candidates = [target / "index.html", resolved_root / (relative.rstrip("/") + ".html")]
+    else:
+        candidates = [target]
+        if not relative.endswith(".html"):
+            candidates.extend([resolved_root / (relative + ".html"), target / "index.html"])
+
+    return any(path.is_file() for path in candidates)
+
+
 def discover_urls(root: Path, base_url: str = SITE_BASE_URL) -> list[str]:
     """Find unique canonical URLs from all eligible HTML files below root."""
     base_url = base_url.rstrip("/") + "/"
@@ -87,7 +120,7 @@ def discover_urls(root: Path, base_url: str = SITE_BASE_URL) -> list[str]:
         if any(part in SKIP_DIRS for part in relative_parts):
             continue
         canonical = canonical_for_file(path, base_url)
-        if canonical:
+        if canonical and canonical_path_exists(root, canonical, base_url):
             found.add(canonical)
 
     base_home = base_url.rstrip("/") + "/"
@@ -116,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    output = (args.output or root / "sitemap.xml").resolve()
+    output = (args.output or root / "sitemap-all.xml").resolve()
     if not root.is_dir():
         parser.error(f"site root does not exist: {root}")
 
