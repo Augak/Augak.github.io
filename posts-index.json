@@ -1,22 +1,39 @@
 {
   "posts": [
-  {
-    "slug": "opencode-27-code-mode-api-permission-shell-rules-2026-12-30",
-    "title": "OpenCode 2.7 Adds a Separate API Permission for Code Mode",
-    "date": "2026-12-30",
-    "author": "Kastine Augak",
-    "excerpt": "OpenCode 2.7 adds a separate permission for Code Mode calls to its own API. A shell denial does not cover that path, so developers should review the route allowlist and effective agent rules.",
-    "tags": [
-      "OpenCode",
-      "AI Coding Agents",
-      "Developer Tools",
-      "Authorization",
-      "Security"
-    ],
-    "status": "published",
-    "ampUrl": "amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html",
-    "liteUrl": "https://augak.github.io/amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html"
-  },
+    {
+      "slug": "bytedance-ui-tars-filesystem-boundary-2026-12-31",
+      "title": "ByteDance’s UI-TARS Filesystem Server Still Escapes Its Folder in 1.2.30",
+      "date": "2026-12-31",
+      "author": "Kastine Augak",
+      "excerpt": "StepSecurity reports that ByteDance’s 1.2.30 filesystem server still permits tested path and symlink escapes. The finding is separate from the network-binding issue, and the reported impact depends on repository paths and the server user’s permissions.",
+      "tags": [
+        "UI-TARS",
+        "MCP Servers",
+        "Filesystem Security",
+        "AI Coding Agents",
+        "Developer Security"
+      ],
+      "status": "published",
+      "ampUrl": "amp/bytedance-ui-tars-filesystem-boundary-2026-12-31.html",
+      "liteUrl": "https://augak.github.io/amp/bytedance-ui-tars-filesystem-boundary-2026-12-31.html"
+    },
+    {
+      "slug": "opencode-27-code-mode-api-permission-shell-rules-2026-12-30",
+      "title": "OpenCode 2.7 Adds a Separate API Permission for Code Mode",
+      "date": "2026-12-30",
+      "author": "Kastine Augak",
+      "excerpt": "OpenCode 2.7 adds a separate permission for Code Mode calls to its own API. A shell denial does not cover that path, so developers should review the route allowlist and effective agent rules.",
+      "tags": [
+        "OpenCode",
+        "AI Coding Agents",
+        "Developer Tools",
+        "Authorization",
+        "Security"
+      ],
+      "status": "published",
+      "ampUrl": "amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html",
+      "liteUrl": "https://augak.github.io/amp/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html"
+    },
     {
       "slug": "ai-written-ci-guardrails-120-bugs-2026-12-29",
       "title": "AI-Written CI Guardrails: What 120 Bugs Actually Show",
