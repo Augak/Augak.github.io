@@ -26,7 +26,7 @@ class SitemapBuilderTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
 
-    def test_discovers_only_same_site_canonical_pages(self) -> None:
+    def test_discovers_only_local_same_site_canonical_pages(self) -> None:
         self.write_page(
             "index.html",
             '<link rel="canonical" href="https://augak.github.io/">',
@@ -36,6 +36,7 @@ class SitemapBuilderTests(unittest.TestCase):
             "external.html",
             '<link rel="canonical" href="https://example.com/page">',
         )
+        # Same origin, but not a page served from this site's local tree.
         self.write_page(
             "other-project.html",
             '<link rel="canonical" href="https://augak.github.io/another-project/">',
