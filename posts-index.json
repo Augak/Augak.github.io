@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "http-cookie-rfc-10025-developer-checks-2027-01-01",
+      "title": "RFC 10025 Updates Cookie Rules. What Web Developers Should Check",
+      "date": "2027-01-01",
+      "author": "Kastine Augak",
+      "excerpt": "RFC 10025 replaces the 2011 cookie specification, clarifies SameSite and cookie prefixes, and recommends a 400-day maximum-age limit for user agents. Here is what web teams should audit and where client behavior can differ.",
+      "tags": [
+        "HTTP Cookies",
+        "RFCs",
+        "Web Security",
+        "SameSite",
+        "Session Management"
+      ],
+      "status": "published",
+      "ampUrl": "amp/http-cookie-rfc-10025-developer-checks-2027-01-01.html",
+      "liteUrl": "https://augak.github.io/amp/http-cookie-rfc-10025-developer-checks-2027-01-01.html"
+    },
+    {
       "slug": "bytedance-ui-tars-filesystem-boundary-2026-12-31",
       "title": "ByteDance’s UI-TARS Filesystem Server Still Escapes Its Folder in 1.2.30",
       "date": "2026-12-31",
