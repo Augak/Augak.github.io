@@ -36,3 +36,4 @@ https://augak.github.io/posts/varlock-is-joining-cloudflare-what-changes-and-wha
 https://augak.github.io/posts/android-cli-coding-agents-tooling-permissions-2026-12-28.html
 https://augak.github.io/posts/ai-written-ci-guardrails-120-bugs-2026-12-29.html
 https://augak.github.io/posts/opencode-27-code-mode-api-permission-shell-rules-2026-12-30.html
+https://augak.github.io/posts/ooopsie-out-of-order-cpu-simulator-model-limits-2027-01-02.html
